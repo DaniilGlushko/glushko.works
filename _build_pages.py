@@ -367,7 +367,7 @@ PAGES = {
     },
     "press": {
         "en": ("Glushko Daniil Dmitrievich — publications and talks",
-               "Publications, interviews and talks by Daniil Glushko: Roscongress, AtomSkills, Sirius University, Rosatom Corporate Academy."),
+               "Publications, interviews and talks by Glushko Daniil Dmitrievich (Daniil Glushko), business consultant: Roscongress, AtomSkills, Sirius University, Rosatom Corporate Academy."),
         "ru": ("Глушко Даниил Дмитриевич — публикации и выступления",
                "Публикации, интервью и выступления Глушко Даниила Дмитриевича, бизнес-консультанта: Росконгресс, AtomSkills, Университет «Сириус», Корпоративная академия Росатома."),
         "body": press_body(),
