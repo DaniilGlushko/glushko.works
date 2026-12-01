@@ -248,7 +248,7 @@ ABOUT_BODY = f"""
     <h1><span lang="en">Daniil Glushko</span><span lang="ru">Даниил Глушко</span></h1>
     <p class="sub"><span lang="en">Daniil Dmitrievich Glushko. Business consultant for Russian companies in Asia and Asian partners in Russia. Negotiations, partners, government relations. Moscow, Hong Kong, Manila, Bahrain.</span><span lang="ru">Глушко Даниил Дмитриевич. Бизнес-консультант: российские компании в Азии и азиатские партнёры в России. Переговоры, партнёры, работа с госорганами. Москва, Гонконг, Манила, Бахрейн.</span></p>
     <div class="grid">
-      <img src="/images/daniil-glushko.jpg" alt="Daniil Glushko (Даниил Глушко), business consultant" width="800" height="1000" decoding="async">
+      <img src="/images/daniil-glushko.jpg" alt="{en_alt(MAIN_PHOTO[3])}" width="800" height="1000" decoding="async">
       <div class="bio">
         {bio}
         <p><span lang="en">Before consulting I spent four years at Rosatom Corporate Academy, where I ran the talent and partnership portfolio: a network of universities and research centres, a Master's programme in applied robotics, the national AtomSkills championship and industry conferences with thousands of participants. Earlier I ran international campaigns around the FIFA World Cup 2018 and coordinated fifteen Asian National Olympic Committees for the Children of Asia Games.</span><span lang="ru">До консалтинга я четыре года работал в Корпоративной академии Росатома, где отвечал за программы по талантам и партнёрствам: сеть университетов и научных центров, магистратуру по прикладной робототехнике, чемпионат AtomSkills и отраслевые конференции на тысячи участников. Ещё раньше вёл международные кампании вокруг чемпионата мира по футболу 2018 и координировал пятнадцать национальных олимпийских комитетов Азии для Игр «Дети Азии».</span></p>
@@ -389,8 +389,7 @@ for page, cfg in PAGES.items():
             body = (body.replace('href="/press/" data-ru="/ru/press/"', 'href="/ru/press/"')
                     .replace('href="/about/" data-ru="/ru/about/"', 'href="/ru/about/"')
                     .replace('href="/photos/" data-ru="/ru/photos/"', 'href="/ru/photos/"')
-                    .replace('alt="Daniil Glushko (Даниил Глушко), business consultant"',
-                             'alt="Даниил Глушко (Daniil Glushko), бизнес-консультант"'))
+                    .replace(f'alt="{en_alt(MAIN_PHOTO[3])}"', f'alt="{ru_alt(MAIN_PHOTO[4])}"'))
         else:
             body = (body.replace(' data-ru="/ru/press/"', '').replace(' data-ru="/ru/about/"', '')
                     .replace(' data-ru="/ru/photos/"', ''))
