@@ -360,7 +360,7 @@ PHOTOS_BODY = f"""
 PAGES = {
     "about": {
         "en": ("Glushko Daniil Dmitrievich — business consultant, Russia and Asia",
-               "Daniil Dmitrievich Glushko: cross-border business consultant. Russian companies in Hong Kong, the Philippines and the Gulf; Asian partners in Russia. Biography, career, contacts."),
+               "Glushko Daniil Dmitrievich (Daniil Glushko): cross-border business consultant. Russian companies in Hong Kong, the Philippines and the Gulf; Asian partners in Russia. Biography, career, contacts."),
         "ru": ("Глушко Даниил Дмитриевич — бизнес-консультант, Россия и Азия",
                "Глушко Даниил Дмитриевич: консультант по выходу российских компаний в Гонконг, на Филиппины и в страны Залива и по работе азиатских партнёров в России. Выпускник журфака МГУ. Биография, карьера, контакты."),
         "body": ABOUT_BODY,
@@ -374,7 +374,7 @@ PAGES = {
     },
     "photos": {
         "en": ("Glushko Daniil Dmitrievich — photos",
-               "Photos of Daniil Dmitrievich Glushko, business consultant: Rosatom round tables, forums, Shanghai, portraits."),
+               "Photos of Glushko Daniil Dmitrievich (Daniil Glushko), business consultant: Rosatom round tables, forums, Shanghai, portraits."),
         "ru": ("Глушко Даниил Дмитриевич — фото",
                "Фотографии Глушко Даниила Дмитриевича, бизнес-консультанта: круглые столы Росатома, форумы, Шанхай, портреты."),
         "body": PHOTOS_BODY,
