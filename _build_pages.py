@@ -279,6 +279,10 @@ ABOUT_BODY = f"""
 """
 
 PRESS_ITEMS = [
+    ("2026-12-03", "https://tenchat.ru/media/6422726-gonkong-manila-ili-bakhreyn-kuda-rossiyskoy-kompanii-idti-pervoy",
+     "Hong Kong, Manila or Bahrain: where a Russian company should go first",
+     "Гонконг, Манила или Бахрейн: куда российской компании идти первой",
+     "TenChat", "TenChat"),
     ("2026-11-10", "https://roscongress.ru/speakers/glushko-daniil/",
      "Speaker, International Forum on Collective Security, Moscow",
      "Спикер, Международный форум обеспечения коллективной безопасности, Москва",
