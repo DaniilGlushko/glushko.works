@@ -7,6 +7,7 @@ look stays in sync.  Bio paragraphs and the career list are taken from the
 Each published page gets its own language only (see _strip_lang.py).
 Run after every edit of _index.html:  python3 _build_ru.py && python3 _build_pages.py
 """
+import datetime
 import json
 import re
 from pathlib import Path
@@ -223,9 +224,18 @@ def en_alt(en):
     return en.replace("Daniil Glushko", "Daniil Dmitrievich Glushko", 1)
 
 
+def srcset(f, w, sizes):
+    """Smaller WebP copies from images/s/ for the browser; src stays the original JPG, for image search."""
+    stem = f.removesuffix(".jpg")
+    small = [f"/images/s/{stem}-{s}.webp {s}w" for s in (400, 640, 1000) if s < w]
+    return f' srcset="{", ".join(small + [f"/images/{f} {w}w"])}" sizes="{sizes}"'
+
+
 def figure(f, w, h, en, ru, lazy=True):
     """One figure per language, so each page gets an alt text in its own language."""
     load = ' loading="lazy"' if lazy else ""
+    wide = f in (PHOTOS[0][0], PHOTOS[1][0])  # the first two take half a row, the rest a quarter (.photos grid)
+    load = srcset(f, w, f"(max-width:820px) 50vw, {'600px' if wide else '300px'}") + load
     return (f'      <figure lang="en">\n'
             f'        <img src="/images/{f}" alt="{en_alt(en)}" width="{w}" height="{h}"{load} decoding="async">\n'
             f'        <figcaption>{en}</figcaption>\n'
@@ -248,7 +258,7 @@ ABOUT_BODY = f"""
     <h1><span lang="en">Daniil Glushko</span><span lang="ru">Даниил Глушко</span></h1>
     <p class="sub"><span lang="en">Daniil Dmitrievich Glushko. Business consultant for Russian companies in Asia and Asian partners in Russia. Negotiations, partners, government relations. Moscow, Hong Kong, Manila, Bahrain.</span><span lang="ru">Глушко Даниил Дмитриевич. Бизнес-консультант: российские компании в Азии и азиатские партнёры в России. Переговоры, партнёры, работа с госорганами. Москва, Гонконг, Манила, Бахрейн.</span></p>
     <div class="grid">
-      <img src="/images/daniil-glushko.jpg" alt="{en_alt(MAIN_PHOTO[3])}" width="800" height="1000" decoding="async">
+      <img src="/images/daniil-glushko.jpg" alt="{en_alt(MAIN_PHOTO[3])}" width="800" height="1000"{srcset("daniil-glushko.jpg", 800, "(max-width:820px) 140px, 200px")} decoding="async">
       <div class="bio">
         {bio}
         <p><span lang="en">Before consulting I spent four years at Rosatom Corporate Academy, where I ran the talent and partnership portfolio: a network of universities and research centres, a Master's programme in applied robotics, the national AtomSkills championship and industry conferences with thousands of participants. Earlier I ran international campaigns around the FIFA World Cup 2018 and coordinated fifteen Asian National Olympic Committees for the Children of Asia Games.</span><span lang="ru">До консалтинга я четыре года работал в Корпоративной академии Росатома, где отвечал за программы по талантам и партнёрствам: сеть университетов и научных центров, магистратуру по прикладной робототехнике, чемпионат AtomSkills и отраслевые конференции на тысячи участников. Ещё раньше вёл международные кампании вокруг чемпионата мира по футболу 2018 и координировал пятнадцать национальных олимпийских комитетов Азии для Игр «Дети Азии».</span></p>
@@ -407,7 +417,7 @@ for page, cfg in PAGES.items():
 
 # sitemap.xml: every page in both languages, with the photos it shows
 SITE = "https://glushko.works"
-TODAY = "2026-11-12"
+TODAY = datetime.date.today().isoformat()  # the pages are only rebuilt when something changes
 PAGE_PHOTOS = {"": [MAIN_PHOTO], "about": [MAIN_PHOTO] + PHOTOS, "press": PHOTOS[:2], "photos": GALLERY}
 
 
