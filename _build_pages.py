@@ -326,7 +326,7 @@ def press_body():
     return f"""
 <main class="page press">
   <div class="wrap">
-    <h1><span lang="en">Daniil Glushko: publications and talks</span><span lang="ru">Даниил Глушко: публикации и выступления</span></h1>
+    <h1><span lang="en">Daniil Glushko: publications and talks</span><span lang="ru">Глушко Даниил: публикации и выступления</span></h1>
     <p class="sub"><span lang="en">Where I have spoken or been quoted: forums, industry media, educational programmes.</span><span lang="ru">Где я выступал или давал комментарии: форумы, отраслевые медиа, образовательные программы.</span></p>
     <div class="photos" style="margin-top:48px">
 {figure(*PHOTOS[0], lazy=False)}
