@@ -143,6 +143,9 @@ def head(lang, page, title, desc):
         person = dict(PERSON)
         person["image"] = [PERSON["image"]] + PHOTO_URLS
         ld = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": person, "url": canon,
+              "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": PERSON["image"],
+                                     "width": MAIN_PHOTO[1], "height": MAIN_PHOTO[2],
+                                     "caption": MAIN_PHOTO[3] if lang == "en" else MAIN_PHOTO[4]},
               "image": [{"@type": "ImageObject", "contentUrl": u, "name": (en if lang == "en" else ru)}
                         for (f, w, h, en, ru), u in zip(PHOTOS, PHOTO_URLS)]}
     elif page == "photos":
