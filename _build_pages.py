@@ -409,7 +409,8 @@ for page, cfg in PAGES.items():
                     .replace(f'alt="{en_alt(MAIN_PHOTO[3])}"', f'alt="{ru_alt(MAIN_PHOTO[4])}"'))
         else:
             body = (body.replace(' data-ru="/ru/press/"', '').replace(' data-ru="/ru/about/"', '')
-                    .replace(' data-ru="/ru/photos/"', ''))
+                    .replace(' data-ru="/ru/photos/"', '')
+                    .replace('title="Даниил Глушко (Daniil Glushko) в Facebook"', 'title="Daniil Glushko on Facebook"'))
         doc = (head(lang, page, title, desc) + body + "\n" + (footer if lang == "en" else to_ru(footer)) + "\n"
                + SCRIPT.replace("PAGE", repr(page)) + "</body>\n</html>\n")
         out = root / (page if lang == "en" else f"ru/{page}") / "index.html"
