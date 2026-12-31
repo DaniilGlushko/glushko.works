@@ -407,6 +407,7 @@ for page, cfg in PAGES.items():
                     .replace('href="/about/" data-ru="/ru/about/"', 'href="/ru/about/"')
                     .replace('href="/photos/" data-ru="/ru/photos/"', 'href="/ru/photos/"')
                     .replace(f'alt="{en_alt(MAIN_PHOTO[3])}"', f'alt="{ru_alt(MAIN_PHOTO[4])}"'))
+            body = to_ru(body)
         else:
             body = (body.replace(' data-ru="/ru/press/"', '').replace(' data-ru="/ru/about/"', '')
                     .replace(' data-ru="/ru/photos/"', '')
